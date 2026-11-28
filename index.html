@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OmniPDF - Free, secure, and lightning-fast all-in-one PDF platform. Merge, split, compress, Word to PDF, PDF to Word, protect, unlock, rotate, watermark, eSign, and OCR.">
+    <title>OmniPDF - All-in-One Online PDF Platform (Fast & Secure)</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="stylesheet" href="index.css">
+    
+    <!-- PDF & Document Processing Libraries (Local & Ultra-Fast) -->
+    <script src="assets/libs/pdf-lib.min.js"></script>
+    <script src="assets/libs/pdf.min.js"></script>
+    <script src="assets/libs/jszip.min.js"></script>
+    <script src="assets/libs/mammoth.browser.min.js"></script>
+    <script src="assets/libs/html2pdf.bundle.min.js"></script>
+    <script src="https://unpkg.com/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+    <!-- Top Advertisement Slot -->
+    <div class="ad-slot" id="top-ad">
+        <!-- Placeholder for Google AdSense code -->
+        <!-- <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX"></ins> -->
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" id="nav-logo" title="OmniPDF Home">
+                <svg viewBox="0 0 48 48" width="34" height="34" style="flex-shrink: 0;">
+                    <defs>
+                        <linearGradient id="omniNavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4F46E5" />
+                            <stop offset="50%" stop-color="#9333EA" />
+                            <stop offset="100%" stop-color="#E11D48" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M10 6 L26 6 L38 18 L38 42 C38 44 36 46 34 46 L10 46 C8 46 6 44 6 42 L6 10 C6 8 8 6 10 6 Z" fill="none" stroke="url(#omniNavGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M26 6 L26 18 L38 18 Z" fill="#6366F1" />
+                    <path d="M24 28 C30 22 40 22 44 28 C48 34 44 40 38 42 C30 44 22 34 20 28 C18 22 10 22 6 28 C2 34 6 40 14 41" fill="none" stroke="url(#omniNavGrad)" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span>Omni<b style="color: #E11D48;">PDF</b></span>
+            </a>
+            
+            <nav class="nav-links">
+                <!-- Bilingual Switcher (FR-5.1: Launch in English and Hindi) -->
+                <button class="lang-switch" id="lang-btn" onclick="app.toggleLanguage()" title="Switch Language / भाषा बदलें">
+                    <span id="lang-flag">🇮🇳</span> <span id="lang-label">हिन्दी</span>
+                </button>
+
+                <span class="nav-link" id="nav-pricing" onclick="app.showModal('pricing')">Pricing</span>
+                <span class="nav-link" id="nav-about" onclick="app.showModal('policy-about')">About</span>
+                <span class="nav-link" id="nav-contact" onclick="app.showModal('policy-contact')">Contact</span>
+                <button class="theme-switch" id="theme-btn" title="Toggle Light/Dark Theme">
+                    <!-- Sun/Moon SVG will be inserted here by JS -->
+                </button>
+                <button class="btn btn-outline" id="auth-btn" onclick="app.showModal('auth')">Sign In</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Landing Dashboard View -->
+        <div id="dashboard-view">
+            <!-- Hero Header -->
+            <section class="hero">
+                <h1 id="hero-title">All-in-One PDF Platform <span>Fast & Private</span></h1>
+                <p id="hero-subtitle">100% Client-side sandbox. Convert Word to PDF, PDF to Word, Merge, Compress, Edit & Sign instantly without file leaks.</p>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="tool-search" placeholder="Search tools (e.g. word to pdf, merge, compress, protect)..." autocomplete="off">
+                    <button class="search-btn" id="search-btn-label">Search</button>
+                </div>
+            </section>
+
+            <!-- Tools Sections -->
+            <!-- Category: Organize PDF -->
+            <section class="category-section" id="cat-organize">
+                <h2 class="category-title" id="cat-organize-title">Organize PDF</h2>
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="app.loadTool('merge')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_merge_title">Merge PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_merge_desc">Combine multiple PDF files into one single PDF in your preferred order.</p>
+                        <span class="badge badge-popular">P1 Core</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('split')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M3 14h18M3 10h18M8 6l-4 4 4 4M16 6l4 4-4 4" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_split_title">Split PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_split_desc">Separate one PDF page-by-page or extract a custom page range into a zip folder.</p>
+                        <span class="badge badge-popular">P1 Core</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('remove-pages')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_remove_title">Remove Pages</h3>
+                        <p class="tool-desc" data-i18n="tool_remove_desc">Delete unwanted pages from your document cleanly without leaving blank gaps.</p>
+                        <span class="badge badge-new">P1 Launch</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('extract-pages')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><path d="M9 3v18"/><path d="M15 9l3 3-3 3"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_extract_title">Extract Pages</h3>
+                        <p class="tool-desc" data-i18n="tool_extract_desc">Save selected pages into a standalone PDF file or separate files instantly.</p>
+                        <span class="badge badge-new">P1 Launch</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('rotate')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_rotate_title">Rotate PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_rotate_desc">Rotate pages of your PDF documents (90°, 180°, or 270°) and save permanently.</p>
+                        <span class="badge badge-popular">P1 Core</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category: Convert & Optimize (High Priority P1 Tools) -->
+            <section class="category-section" id="cat-convert">
+                <h2 class="category-title" id="cat-convert-title">Convert & Optimize</h2>
+                <div class="tools-grid">
+                    <!-- Word to PDF (P1 Requirement FR-V02) -->
+                    <div class="tool-card" style="border-color: hsla(var(--primary), 0.4);" onclick="app.loadTool('word-pdf')">
+                        <div class="tool-icon-wrapper" style="background: hsla(215, 80%, 50%, 0.15); color: #2563EB;">
+                            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6M9 11h6" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_word_pdf_title">Word to PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_word_pdf_desc">Convert Word documents (.docx, .doc) to PDF, preserving text styles, tables & layouts.</p>
+                        <span class="badge badge-p1">P1 Priority</span>
+                    </div>
+
+                    <!-- PDF to Word (P1 Requirement FR-V07) -->
+                    <div class="tool-card" style="border-color: hsla(var(--primary), 0.4);" onclick="app.loadTool('pdf-word')">
+                        <div class="tool-icon-wrapper" style="background: hsla(215, 80%, 50%, 0.15); color: #2563EB;">
+                            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8M16 17H8" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_pdf_word_title">PDF to Word</h3>
+                        <p class="tool-desc" data-i18n="tool_pdf_word_desc">Convert PDF into editable Microsoft Word (.doc/.docx) documents with layout preservation.</p>
+                        <span class="badge badge-p1">P1 Priority</span>
+                    </div>
+
+                    <!-- Compress PDF (P1 Requirement FR-P01) -->
+                    <div class="tool-card" onclick="app.loadTool('compress')">
+                        <div class="tool-icon-wrapper" style="background: hsla(142, 71%, 45%, 0.15); color: #16a34a;">
+                            <svg viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_compress_title">Compress PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_compress_desc">Reduce PDF file size significantly while retaining maximum visual clarity and fonts.</p>
+                        <span class="badge badge-p1">P1 Priority</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('jpg-pdf')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_jpg_pdf_title">JPG to PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_jpg_pdf_desc">Convert image files (JPG, PNG, WebP) into an elegant PDF document.</p>
+                        <span class="badge badge-popular">Popular</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('pdf-jpg')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><path d="M21 15l-5-5L5 21" stroke-width="2"/><path d="M12 2v4M12 18v4" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_pdf_jpg_title">PDF to JPG</h3>
+                        <p class="tool-desc" data-i18n="tool_pdf_jpg_desc">Extract all images or convert pages of a PDF into high-quality JPG files.</p>
+                        <span class="badge badge-popular">Popular</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('excel-pdf')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" stroke-width="2"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10l5 5v11a2 2 0 0 1-2 2z" stroke-width="2"/><path d="M9 15h6M12 12v6" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_excel_pdf_title">Excel to PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_excel_pdf_desc">Format and compile Excel spreadsheets (.xlsx, .xls) into standard PDF print grids.</p>
+                        <span class="badge badge-new">New</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category: Security & Editing -->
+            <section class="category-section" id="cat-security">
+                <h2 class="category-title" id="cat-security-title">Security & Editing</h2>
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="app.loadTool('protect')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_protect_title">Protect PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_protect_desc">Encrypt and lock your PDF document with AES-256 standard password security.</p>
+                        <span class="badge badge-popular">P1 Security</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('unlock')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_unlock_title">Unlock PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_unlock_desc">Remove password security from your PDF to access or modify freely.</p>
+                        <span class="badge badge-popular">P1 Security</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('watermark')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke-width="2"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_watermark_title">Watermark PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_watermark_desc">Stamp text or a logo overlay onto all pages of your PDF document.</p>
+                        <span class="badge badge-popular">P1 Edit</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('page-numbers')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_page_numbers_title">Page Numbers</h3>
+                        <p class="tool-desc" data-i18n="tool_page_numbers_desc">Insert dynamic page numbers with customizable position, font, and style.</p>
+                        <span class="badge badge-new">P1 Edit</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('esign')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_esign_title">eSign PDF</h3>
+                        <p class="tool-desc" data-i18n="tool_esign_desc">Draw or type your digital signature directly onto PDF pages securely.</p>
+                        <span class="badge badge-new">Phase 2</span>
+                    </div>
+
+                    <div class="tool-card" onclick="app.loadTool('ocr')">
+                        <div class="tool-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M17 3h4v4M7 3H3v4M17 21h4v-4M7 21H3v-4M9 12h6M12 9v6" stroke-width="2"/></svg>
+                        </div>
+                        <h3 class="tool-title" data-i18n="tool_ocr_title">OCR (Scan to Text)</h3>
+                        <p class="tool-desc" data-i18n="tool_ocr_desc">Extract text characters from scanned PDF documents or pictures in English and Hindi.</p>
+                        <span class="badge badge-new">Phase 2</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Interactive Workspace View -->
+        <div id="workspace-view" class="workspace-container">
+            <div class="workspace-header">
+                <button class="btn-back" id="workspace-back">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    <span id="btn-back-label">Back to Tools</span>
+                </button>
+                <div class="workspace-title" id="workspace-title">
+                    <!-- Dynamic Tool Name -->
+                </div>
+            </div>
+
+            <!-- Drag & Drop Upload Zone -->
+            <div class="upload-zone" id="upload-zone">
+                <input type="file" class="file-input" id="file-input" multiple>
+                <div class="upload-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-width="2"/></svg>
+                </div>
+                <div class="upload-text">
+                    <h3 id="upload-instruction-title">Drag & drop your files here</h3>
+                    <p id="upload-instruction-desc">or click to browse from your device (Max 100MB)</p>
+                </div>
+            </div>
+
+            <!-- List of Selected Files -->
+            <div class="files-panel" id="files-panel" style="display: none;">
+                <!-- Dynamically populated files items -->
+            </div>
+
+            <!-- Dynamically Rendered Tool Settings Options -->
+            <!-- Tool Settings: Word to PDF (P1 FR-V02) -->
+            <div class="tool-settings" id="settings-word-pdf">
+                <div class="settings-group">
+                    <label class="settings-label" id="lbl-word-pdf-mode">Conversion Settings</label>
+                    <p style="font-size: 0.85rem; color: hsl(var(--text-secondary)); margin-bottom: 0.5rem;">
+                        Extracts document formatting, typography, paragraphs, headers, and data tables into A4 PDF format.
+                    </p>
+                    <select class="settings-select" id="word-pdf-page-size">
+                        <option value="a4">Standard A4 Document (595 × 842 pt)</option>
+                        <option value="letter">US Letter (612 × 792 pt)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tool Settings: PDF to Word (P1 FR-V07) -->
+            <div class="tool-settings" id="settings-pdf-word">
+                <div class="settings-group">
+                    <label class="settings-label" id="lbl-pdf-word-mode">Word Output Format</label>
+                    <select class="settings-select" id="pdf-word-format">
+                        <option value="doc">Editable Word Document (.doc XML format)</option>
+                        <option value="clean-text">Structured Text with Headings</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tool Settings: Compress PDF (P1 FR-P01) -->
+            <div class="tool-settings" id="settings-compress">
+                <div class="settings-group">
+                    <label class="settings-label" id="lbl-compress-level">Compression Level</label>
+                    <select class="settings-select" id="compress-level">
+                        <option value="recommended">Recommended Compression (Good quality, ~50% reduction)</option>
+                        <option value="extreme">Extreme Compression (Maximum reduction, smaller file)</option>
+                        <option value="low">Less Compression (High quality, minimal change)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tool Settings: Page Numbers (P1 FR-E02) -->
+            <div class="tool-settings" id="settings-page-numbers">
+                <div class="settings-group">
+                    <label class="settings-label">Number Position</label>
+                    <select class="settings-select" id="page-num-position">
+                        <option value="bottom-center">Bottom Center</option>
+                        <option value="bottom-right">Bottom Right</option>
+                        <option value="top-right">Top Right</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label class="settings-label">Number Format</label>
+                    <select class="settings-select" id="page-num-format">
+                        <option value="page-n-of-total">Page {n} of {total}</option>
+                        <option value="n-only">{n}</option>
+                        <option value="n-of-total">{n} / {total}</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tool Settings: Split PDF -->
+            <div class="tool-settings" id="settings-split">
+                <div class="settings-group">
+                    <label class="settings-label">Extraction Mode</label>
+                    <select class="settings-select" id="split-mode">
+                        <option value="all">Extract all pages (Separate files)</option>
+                        <option value="range">Custom Range (e.g. 1-3, 5)</option>
+                    </select>
+                </div>
+                <div class="settings-group" id="split-range-group" style="display: none;">
+                    <label class="settings-label">Specify Page Range</label>
+                    <input type="text" class="settings-input" id="split-range-input" placeholder="e.g. 1-5, 8">
+                </div>
+            </div>
+
+            <!-- Tool Settings: Remove Pages (FR-O04) -->
+            <div class="tool-settings" id="settings-remove-pages">
+                <div class="settings-group">
+                    <label class="settings-label">Pages to Delete</label>
+                    <input type="text" class="settings-input" id="remove-pages-input" placeholder="e.g. 2, 4-6">
+                    <p style="font-size: 0.8rem; color: hsl(var(--text-secondary)); margin-top: 0.4rem;">
+                        Selected pages will be removed. The system prevents creating empty documents.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tool Settings: Extract Pages (FR-O05) -->
+            <div class="tool-settings" id="settings-extract-pages">
+                <div class="settings-group">
+                    <label class="settings-label">Pages to Extract</label>
+                    <input type="text" class="settings-input" id="extract-pages-input" placeholder="e.g. 1-3, 7">
+                </div>
+            </div>
+
+            <!-- Tool Settings: Rotate PDF -->
+            <div class="tool-settings" id="settings-rotate">
+                <div class="settings-group">
+                    <label class="settings-label">Rotation Angle</label>
+                    <select class="settings-select" id="rotate-angle">
+                        <option value="90">90° Clockwise</option>
+                        <option value="180">180° Flip</option>
+                        <option value="270">90° Counter-Clockwise</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tool Settings: Protect PDF -->
+            <div class="tool-settings" id="settings-protect">
+                <div class="settings-group">
+                    <label class="settings-label">Choose Password</label>
+                    <input type="password" class="settings-input" id="protect-password" placeholder="Enter password to encrypt PDF">
+                </div>
+            </div>
+
+            <!-- Tool Settings: Unlock PDF -->
+            <div class="tool-settings" id="settings-unlock">
+                <div class="settings-group">
+                    <label class="settings-label">Enter Current Password</label>
+                    <input type="password" class="settings-input" id="unlock-password" placeholder="Enter password to unlock PDF">
+                </div>
+            </div>
+
+            <!-- Tool Settings: Watermark PDF -->
+            <div class="tool-settings" id="settings-watermark">
+                <div class="settings-group">
+                    <label class="settings-label">Watermark Text</label>
+                    <input type="text" class="settings-input" id="watermark-text" placeholder="CONFIDENTIAL / DRAFT / COPY">
+                </div>
+                <div class="settings-group">
+                    <label class="settings-label">Position</label>
+                    <select class="settings-select" id="watermark-pos">
+                        <option value="center">Center Diagonal</option>
+                        <option value="top-right">Top Right</option>
+                        <option value="bottom-left">Bottom Left</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label class="settings-label">Opacity & Color</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="color" class="settings-input" id="watermark-color" value="#E11D48" style="width: 80px; padding: 2px;">
+                        <input type="range" id="watermark-opacity" min="10" max="90" value="35" style="flex: 1;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool Settings: eSign PDF -->
+            <div class="tool-settings" id="settings-esign">
+                <div class="settings-group">
+                    <label class="settings-label">Draw Your Signature</label>
+                    <div class="canvas-container">
+                        <canvas class="signature-canvas" id="esign-canvas"></canvas>
+                        <div class="canvas-controls">
+                            <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;" id="esign-clear">Clear</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <label class="settings-label">Placement Options</label>
+                    <select class="settings-select" id="esign-page-num">
+                        <option value="last">Last Page</option>
+                        <option value="first">First Page</option>
+                        <option value="all">All Pages</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tool Settings: OCR -->
+            <div class="tool-settings" id="settings-ocr">
+                <div class="settings-group">
+                    <label class="settings-label">Document Language</label>
+                    <select class="settings-select" id="ocr-lang">
+                        <option value="eng">English</option>
+                        <option value="hin">Hindi (हिन्दी)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Trigger Action Buttons -->
+            <div class="action-container" id="action-panel" style="display: none;">
+                <button class="btn btn-primary" id="btn-process">Process File</button>
+            </div>
+
+            <!-- Processing Dashboard View -->
+            <div class="processing-container" id="processing-view">
+                <div class="spinner"></div>
+                <h3 id="processing-status-title">Processing file securely...</h3>
+                <p id="processing-status-desc">All calculations are running local in browser sandbox.</p>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <div class="processing-log" id="processing-log">
+                    [SYSTEM] Sandboxed worker started...
+                </div>
+            </div>
+
+            <!-- Result / Download Screen -->
+            <div class="download-container" id="download-view">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                </div>
+                <h3 id="download-heading">Your file is ready!</h3>
+                <div id="size-comparison-container" style="display: none; justify-content: center; margin-bottom: 0.5rem;">
+                    <span class="size-comparison-box" id="size-comparison-text">Before: 1.2MB &rarr; After: 480KB (-60%)</span>
+                </div>
+                <p style="color: hsl(var(--text-secondary)); margin-bottom: 1rem;" id="download-details">File processed successfully.</p>
+                
+                <div class="download-actions">
+                    <button class="btn btn-primary" id="btn-download-main">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        <span id="btn-download-label">Download Result</span>
+                    </button>
+                    <!-- FR-C07: "Delete now" requirement -->
+                    <button class="btn btn-danger" id="btn-delete-now" onclick="app.deleteNow()" title="Permanently delete files now">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <span id="btn-delete-now-label">Delete Now</span>
+                    </button>
+                    <button class="btn btn-outline" id="btn-restart">Do another file</button>
+                </div>
+
+                <div class="retention-notice">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>All inputs and outputs are automatically deleted within 2 hours (NFR-11, DPDP & GDPR compliant).</span>
+                </div>
+
+                <!-- FR-C10: Pass an output straight into another tool -->
+                <div class="next-tools-container" id="next-tools-panel">
+                    <div class="next-tools-title" id="next-tools-title">Next Step: Continue with another tool</div>
+                    <div class="next-tools-grid">
+                        <button class="next-tool-btn" onclick="app.chainToTool('protect')">
+                            🔒 <span data-i18n="chain_protect">Protect with Password</span>
+                        </button>
+                        <button class="next-tool-btn" onclick="app.chainToTool('watermark')">
+                            💧 <span data-i18n="chain_watermark">Add Watermark</span>
+                        </button>
+                        <button class="next-tool-btn" onclick="app.chainToTool('compress')">
+                            🗜️ <span data-i18n="chain_compress">Compress PDF</span>
+                        </button>
+                        <button class="next-tool-btn" onclick="app.chainToTool('esign')">
+                            ✍️ <span data-i18n="chain_esign">Sign Document</span>
+                        </button>
+                        <button class="next-tool-btn" onclick="app.chainToTool('rotate')">
+                            🔄 <span data-i18n="chain_rotate">Rotate Pages</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Text OCR Extract Result display box -->
+                <div id="ocr-result-box" style="display: none; margin-top: 2rem; text-align: left;">
+                    <h4 class="settings-label">Extracted Text</h4>
+                    <textarea class="settings-input" id="ocr-extracted-text" style="height: 150px; font-family: monospace; resize: vertical; margin-top: 0.5rem;"></textarea>
+                </div>
+
+                <!-- Mobile QR Transfer Code slot -->
+                <div class="qrcode-box">
+                    <span style="font-size: 0.8rem; color: hsl(var(--text-secondary));">Scan QR to download on Mobile:</span>
+                    <div id="qrcode-svg-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar / Content Ad Slot -->
+        <div class="ad-slot" id="bottom-ad">
+            <!-- Placeholder for Google AdSense code -->
+        </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Omni<span style="color: #E11D48;">PDF</span></h3>
+                <p>An all-in-one suite of online PDF utility tools processing document arrays safely in-browser using standard HTML5 APIs and Javascript WebAssembly modules. Clean. Fast. Private.</p>
+            </div>
+            <div class="footer-links">
+                <h4 id="footer-tools-header">Priority P1 Tools</h4>
+                <ul>
+                    <li><span class="nav-link" onclick="app.loadTool('word-pdf')">Word to PDF</span></li>
+                    <li><span class="nav-link" onclick="app.loadTool('pdf-word')">PDF to Word</span></li>
+                    <li><span class="nav-link" onclick="app.loadTool('merge')">Merge PDF</span></li>
+                    <li><span class="nav-link" onclick="app.loadTool('compress')">Compress PDF</span></li>
+                    <li><span class="nav-link" onclick="app.loadTool('protect')">Protect PDF</span></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal & Privacy</h4>
+                <ul>
+                    <li><span class="nav-link" onclick="app.showModal('policy-privacy')">Privacy Policy (2h Auto-delete)</span></li>
+                    <li><span class="nav-link" onclick="app.showModal('policy-terms')">Terms & Conditions</span></li>
+                    <li><span class="nav-link" onclick="app.showModal('policy-about')">About Us</span></li>
+                    <li><span class="nav-link" onclick="app.showModal('policy-contact')">Contact Us</span></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Plans & Access</h4>
+                <ul>
+                    <li><span class="nav-link" onclick="app.showModal('pricing')">Pricing & Limits</span></li>
+                    <li><a href="ads.txt" class="nav-link" target="_blank">AdSense ads.txt</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OmniPDF. All Rights Reserved. Client-side sandboxed utility.</p>
+            <p>DPDP Act 2023 & GDPR Compliant Web Platform</p>
+        </div>
+    </footer>
+
+    <!-- GDPR / DPDP Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookie-banner">
+        <div class="cookie-text">
+            <h4>Cookie & Privacy Consent</h4>
+            <p>We use local browser storage and performance analytics to serve relevant Google AdSense ads and improve document processing. Documents never leave your computer.</p>
+        </div>
+        <div class="cookie-actions">
+            <button class="btn btn-outline" id="cookie-reject" style="padding: 0.4rem 1rem; font-size: 0.8rem;">Decline</button>
+            <button class="btn btn-primary" id="cookie-accept" style="padding: 0.4rem 1rem; font-size: 0.8rem;">Accept All</button>
+        </div>
+    </div>
+
+    <!-- Modals Layout Overlays -->
+    <div class="modal-overlay" id="modal-container" onclick="app.closeModal(event)">
+        <!-- Modal Auth Container -->
+        <div class="modal-content" id="modal-auth" style="display: none;">
+            <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            <h3 class="modal-title">Access OmniPDF Account</h3>
+            <form onsubmit="app.submitAuth(event)">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="auth-email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="auth-pass" required placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;" type="submit">Sign In / Sign Up</button>
+            </form>
+        </div>
+
+        <!-- Modal Pricing Plans -->
+        <div class="modal-content" id="modal-pricing" style="display: none; max-width: 600px;">
+            <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            <h3 class="modal-title" style="text-align: center;">Choose Your Plan</h3>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Basic Free</h4>
+                    <div class="pricing-price">$0 <span>/ mo</span></div>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: hsl(var(--text-secondary)); margin-top: 1rem;">
+                        <li>✓ 100% Free Web Tools</li>
+                        <li>✓ Word to PDF & PDF to Word</li>
+                        <li>✓ Max file upload 50MB (Free Account)</li>
+                        <li>✓ 20 tasks per day</li>
+                        <li>✓ Automatic 2-hour deletion</li>
+                    </ul>
+                    <button class="btn btn-outline" style="margin-top: 1.5rem;" onclick="app.closeModal()">Current Plan</button>
+                </div>
+                <div class="pricing-card premium">
+                    <h4>Premium Pro</h4>
+                    <div class="pricing-price">$9 <span>/ mo</span></div>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: hsl(var(--text-secondary)); margin-top: 1rem;">
+                        <li>✓ 100% Ad-Free interface</li>
+                        <li>✓ Max file upload 500MB</li>
+                        <li>✓ 100 files per task</li>
+                        <li>✓ Unlimited fair use tasks</li>
+                        <li>✓ Advanced OCR & Priority Queue</li>
+                    </ul>
+                    <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="app.triggerPremiumPayment()">Upgrade Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Static Text View: Privacy Policy -->
+        <div class="modal-content" id="modal-policy-privacy" style="display: none; max-width: 700px;">
+            <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            <h3 class="modal-title">Privacy Policy & File Retention</h3>
+            <div class="policy-content">
+                <p>Last updated: November 28, 2026</p>
+                <p>At OmniPDF, we take user privacy and data protection seriously. Our application runs in-browser utilizing sandboxed HTML5 Web APIs. This means your files never leave your device without explicit request.</p>
+                <h2>1. 2-Hour Auto Deletion Policy (FR-C07 & NFR-11)</h2>
+                <p>All inputs, outputs, and cached documents are automatically purged within 2 hours. Users also have access to an instant 'Delete Now' button to destroy files immediately.</p>
+                <h2>2. Compliance</h2>
+                <p>OmniPDF complies with India's Digital Personal Data Protection (DPDP) Act 2023 and the European Union General Data Protection Regulation (GDPR).</p>
+            </div>
+        </div>
+
+        <!-- Static Text View: Terms of Service -->
+        <div class="modal-content" id="modal-policy-terms" style="display: none; max-width: 700px;">
+            <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            <h3 class="modal-title">Terms & Conditions</h3>
+            <div class="policy-content">
+                <p>Welcome to OmniPDF. By using this service, you agree to these Terms. You retain complete ownership of all files processed.</p>
+            </div>
+        </div>
+
+        <!-- Static Text View: About Us -->
+        <div class="modal-content" id="modal-policy-about" style="display: none;">
+            <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            <h3 class="modal-title">About OmniPDF</h3>
+            <div class="policy-content">
+                <p>OmniPDF is a high-speed, modern all-in-one PDF utility platform built to achieve complete feature parity with leading tools, prioritizing privacy, speed, and clean typography.</p>
+            </div>
+        </div>
+
+        <!-- Static Text View: Contact Us -->
+        <div class="modal-content" id="modal-policy-contact" style="display: none;">
+            <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            <h3 class="modal-title">Contact Support</h3>
+            <div class="policy-content">
+                <p>Need support or want to offer feedback? Get in touch with our team:</p>
+                <p>Email: <strong>support@omnypdf.com</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
